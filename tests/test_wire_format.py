@@ -86,9 +86,9 @@ def test_passphrase_vectors():
     for v in vectors:
         assert v["normalized"] == re.sub(r"[\s-]", "", v["input"].lower()), v
         assert re.fullmatch(r"[a-z]+", v["normalized"]), v
-        assert len([w for w in re.split(r"[\s-]+", v["input"].strip()) if w]) == 5, v
+        assert len([w for w in re.split(r"[\s-]+", v["input"].strip()) if w]) == 4, v
 
 
 def test_passphrase_malformed():
     for raw in json.loads((FIX / "passphrase-malformed.json").read_text()):
-        assert len([w for w in re.split(r"[\s-]+", raw.strip()) if w]) != 5, raw
+        assert len([w for w in re.split(r"[\s-]+", raw.strip()) if w]) != 4, raw
